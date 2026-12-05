@@ -1,0 +1,83 @@
+name: ISP IP Lists
+
+on:
+  schedule:
+    - cron: "0 19 * * 0,3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate isp-cn.rsc
+        run: bash isp.sh
+
+      - name: Validate isp-cn.rsc
+        run: |
+          python3 - <<'PY'
+          import ipaddress
+          import re
+          from collections import defaultdict
+          from pathlib import Path
+
+          lines = Path("isp-cn.rsc").read_text(encoding="utf-8").splitlines()
+          by_list = defaultdict(list)
+          seen = set()
+
+          for lineno, line in enumerate(lines, 1):
+              if not line.startswith("add "):
+                  continue
+              m_addr = re.search(r"address=([^ ]+)", line)
+              m_list = re.search(r"list=([^ ]+)", line)
+              m_to = re.search(r"timeout=([^ ]+)", line)
+              if not (m_addr and m_list and m_to):
+                  raise SystemExit(f"malformed add line at {lineno}: {line}")
+              if m_to.group(1) != "14d":
+                  raise SystemExit(f"unexpected timeout at line {lineno}: {m_to.group(1)}")
+              cidr = m_addr.group(1)
+              lst = m_list.group(1)
+              net = ipaddress.IPv4Network(cidr, strict=True)
+              key = (lst, str(net))
+              if key in seen:
+                  raise SystemExit(f"duplicate entry at line {lineno}: {key}")
+              seen.add(key)
+              by_list[lst].append(net)
+
+          thresholds = {"ISP-CMCC": 500, "ISP-CU": 1000, "ISP-CT": 1500}
+          for lst, min_cnt in thresholds.items():
+              cnt = len(by_list[lst])
+              if cnt < min_cnt:
+                  raise SystemExit(f"{lst} count too small: {cnt} < {min_cnt}")
+
+          # Verify zero cross-list overlaps
+          all_lists = list(thresholds.keys())
+          for i, l1 in enumerate(all_lists):
+              for l2 in all_lists[i + 1:]:
+                  for n1 in by_list[l1]:
+                      for n2 in by_list[l2]:
+                          if n1.overlaps(n2):
+                              raise SystemExit(f"overlap between {l1}:{n1} and {l2}:{n2}")
+
+          print({k: len(v) for k, v in by_list.items()})
+          PY
+
+      - name: Commit and push isp-cn.rsc
+        run: |
+          git config user.email "tyf.liking@gmail.com"
+          git config user.name "tyf1996"
+          git add -- isp-cn.rsc
+          if git diff --cached --quiet; then
+            echo "isp-cn.rsc is current"
+            exit 0
+          fi
+          git commit -m "isp action $(date -u +'%Y-%m-%dT%H:%M:%SZ')"
+          git pull --rebase
+          git push
