@@ -440,10 +440,6 @@ add address=117.128.0.0/14 disabled=no list=ISP-CMCC timeout=14d
 add address=117.132.0.0/15 disabled=no list=ISP-CMCC timeout=14d
 add address=117.134.0.0/17 disabled=no list=ISP-CMCC timeout=14d
 add address=117.134.128.0/18 disabled=no list=ISP-CMCC timeout=14d
-add address=117.134.198.0/23 disabled=no list=ISP-CMCC timeout=14d
-add address=117.134.203.0/24 disabled=no list=ISP-CMCC timeout=14d
-add address=117.134.204.0/23 disabled=no list=ISP-CMCC timeout=14d
-add address=117.134.208.0/23 disabled=no list=ISP-CMCC timeout=14d
 add address=117.134.212.0/23 disabled=no list=ISP-CMCC timeout=14d
 add address=117.134.218.0/23 disabled=no list=ISP-CMCC timeout=14d
 add address=117.134.222.0/23 disabled=no list=ISP-CMCC timeout=14d
@@ -827,7 +823,9 @@ add address=203.86.62.0/24 disabled=no list=ISP-CMCC timeout=14d
 add address=203.130.32.0/22 disabled=no list=ISP-CMCC timeout=14d
 add address=203.130.40.0/21 disabled=no list=ISP-CMCC timeout=14d
 add address=203.135.104.0/21 disabled=no list=ISP-CMCC timeout=14d
-add address=203.148.74.0/24 disabled=no list=ISP-CMCC timeout=14d
+add address=203.148.74.0/23 disabled=no list=ISP-CMCC timeout=14d
+add address=203.148.76.0/23 disabled=no list=ISP-CMCC timeout=14d
+add address=203.148.78.0/24 disabled=no list=ISP-CMCC timeout=14d
 add address=203.174.96.0/20 disabled=no list=ISP-CMCC timeout=14d
 add address=203.174.120.0/21 disabled=no list=ISP-CMCC timeout=14d
 add address=203.196.4.0/23 disabled=no list=ISP-CMCC timeout=14d
@@ -1815,9 +1813,7 @@ add address=120.133.20.0/23 disabled=no list=ISP-CU timeout=14d
 add address=120.133.24.0/23 disabled=no list=ISP-CU timeout=14d
 add address=120.133.30.0/24 disabled=no list=ISP-CU timeout=14d
 add address=120.133.32.0/20 disabled=no list=ISP-CU timeout=14d
-add address=120.133.65.0/24 disabled=no list=ISP-CU timeout=14d
-add address=120.133.66.0/23 disabled=no list=ISP-CU timeout=14d
-add address=120.133.68.0/22 disabled=no list=ISP-CU timeout=14d
+add address=120.133.64.0/21 disabled=no list=ISP-CU timeout=14d
 add address=120.133.72.0/22 disabled=no list=ISP-CU timeout=14d
 add address=120.133.77.0/24 disabled=no list=ISP-CU timeout=14d
 add address=120.133.78.0/24 disabled=no list=ISP-CU timeout=14d
@@ -3798,7 +3794,6 @@ add address=120.132.225.0/24 disabled=no list=ISP-CT timeout=14d
 add address=120.132.228.0/23 disabled=no list=ISP-CT timeout=14d
 add address=120.132.230.0/24 disabled=no list=ISP-CT timeout=14d
 add address=120.133.31.0/24 disabled=no list=ISP-CT timeout=14d
-add address=120.133.64.0/24 disabled=no list=ISP-CT timeout=14d
 add address=120.133.80.0/24 disabled=no list=ISP-CT timeout=14d
 add address=120.133.144.0/23 disabled=no list=ISP-CT timeout=14d
 add address=120.133.148.0/22 disabled=no list=ISP-CT timeout=14d
